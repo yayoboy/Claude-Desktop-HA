@@ -1,151 +1,151 @@
-# 📝 CHANGELOG - Home Assistant MCP Suite
+# CHANGELOG - Home Assistant MCP Suite
 
 ## [3.0.0] - ULTIMATE - 2024-11-19
 
-### 🎉 Novità Maggiori
-- **ULTIMATE v3.0**: Aggiunta roadmap per 190+ tools
-- **10 Categorie Avanzate**: Pianificate e documentate
-- **3 Moduli Nuovi**: Scene, Alert System, Energy Management
+### Major Updates
+- **ULTIMATE v3.0**: Added roadmap for 190+ tools
+- **10 Advanced Categories**: Planned and documented
+- **3 New Modules**: Scene, Alert System, Energy Management
 
-### ✨ Features Aggiunte
+### Features Added
 
-#### Moduli Implementati:
-- `scenes.ts` (160 righe) - Gestione scene e script
-- `alerts.ts` (320 righe) - Sistema alert con ML
-- `energy.ts` (280 righe) - Ottimizzazione energetica
+#### Implemented Modules:
+- `scenes.ts` (160 lines) - Scene and script management
+- `alerts.ts` (320 lines) - Alert system with ML
+- `energy.ts` (280 lines) - Energy optimization
 
-#### Funzionalità:
-- 🎬 Scene Management (20 tools)
-- 🚨 Alert System ML (15 tools)
-- ⚡ Energy Optimizer (18 tools)
+#### Functionality:
+- Scene Management (20 tools)
+- ML Alert System (15 tools)
+- Energy Optimizer (18 tools)
 
-#### Categorie Pianificate:
-- 🏠 Aree & Zone Manager
-- 💡 Illuminazione Circadiana
-- 🌡️ Climate Optimizer
-- 🔐 Sicurezza Avanzata
-- 🐝 Apicoltura ML-Powered
-- 🎵 Media & Entertainment
-- 🤖 Automazioni AI
+#### Planned Categories:
+- Area & Zone Manager
+- Circadian Lighting
+- Climate Optimizer
+- Advanced Security
+- ML-Powered Beekeeping
+- Media & Entertainment
+- AI Automations
 
-### 📚 Documentazione
-- TOP_10_CATEGORIES.md - Dettagli 10 categorie
-- Guide complete per ogni categoria
-- Esempi d'uso per ogni tool
+### Documentation
+- TOP_10_CATEGORIES.md - Details for 10 categories
+- Complete guides for each category
+- Usage examples for every tool
 
-### 📊 Statistiche
-- **Tools pianificati**: 190+
-- **Codice scritto**: 2,300+ righe
-- **Completamento**: 28%
+### Statistics
+- **Planned tools**: 190+
+- **Code written**: 2,300+ lines
+- **Completion**: 28%
 
 ---
 
 ## [2.0.0] - PRO - 2024-11-19
 
-### 🚀 Novità Maggiori
-- **PRO v2.0**: Controllo completo Home Assistant
-- **36+ Tools**: Lettura + Scrittura
-- **5 Moduli Core**: Tutti implementati
+### Major Updates
+- **PRO v2.0**: Full Home Assistant control
+- **36+ Tools**: Read + Write
+- **5 Core Modules**: All implemented
 
-### ✨ Features Aggiunte
+### Features Added
 
-#### Moduli Core:
-- `ha-client.ts` (428 righe) - Client esteso
-- `analytics.ts` (221 righe) - Algoritmi ML
-- `charts.ts` (117 righe) - Generazione grafici
-- `beehive.ts` (378 righe) - Monitor arnie
-- `cache.ts` (72 righe) - Sistema cache
+#### Core Modules:
+- `ha-client.ts` (428 lines) - Extended client
+- `analytics.ts` (221 lines) - ML algorithms
+- `charts.ts` (117 lines) - Chart generation
+- `beehive.ts` (378 lines) - Hive monitoring
+- `cache.ts` (72 lines) - Cache system
 
-#### Funzionalità:
-- 🎮 Controllo dispositivi (8 tools)
-- 📊 Analytics avanzate (7 tools)
-- 📈 Grafici e export (5 tools)
-- 🐝 Monitoraggio arnie (6 tools)
-- 🤖 Gestione automazioni (5 tools)
-- ⚡ Cache performance (5 tools)
+#### Functionality:
+- Device control (8 tools)
+- Advanced analytics (7 tools)
+- Charts and export (5 tools)
+- Hive monitoring (6 tools)
+- Automation management (5 tools)
+- Performance cache (5 tools)
 
-#### Algoritmi:
+#### Algorithms:
 - Pattern detection
 - Anomaly detection (ML)
 - Trend analysis
-- Predictions con confidence
+- Predictions with confidence
 - Correlation analysis
 - Statistical summaries
 
-### 📚 Documentazione
-- README_PRO.md - Guida completa
-- IMPLEMENTATION_GUIDE.md - Come completare
-- Esempi codice per ogni tool
+### Documentation
+- README_PRO.md - Complete guide
+- IMPLEMENTATION_GUIDE.md - How to complete
+- Code examples for every tool
 
-### 📊 Statistiche
+### Statistics
 - **Tools**: 36+
-- **Codice scritto**: 1,500+ righe
-- **Completamento**: 70%
+- **Code written**: 1,500+ lines
+- **Completion**: 70%
 
 ---
 
 ## [1.0.0] - BASE - 2024-11-18
 
-### 🎉 Release Iniziale
-- **BASE v1.0**: Prima versione funzionante
-- **6 Tools**: Lettura e monitoring
-- **Bundle MCPB**: Pronto per installazione
+### Initial Release
+- **BASE v1.0**: First working version
+- **6 Tools**: Reading and monitoring
+- **MCPB Bundle**: Ready for installation
 
-### ✨ Features
+### Features
 
-#### Tools Implementati:
-1. `ha_get_state` - Stato entità
-2. `ha_list_entities` - Lista entità
-3. `ha_search_entities` - Ricerca
-4. `ha_get_statistics` - Statistiche
-5. `ha_get_history` - Cronologia
-6. `ha_get_sensor_summary` - Riepilogo
+#### Implemented Tools:
+1. `ha_get_state` - Entity state
+2. `ha_list_entities` - List entities
+3. `ha_search_entities` - Search
+4. `ha_get_statistics` - Statistics
+5. `ha_get_history` - History
+6. `ha_get_sensor_summary` - Summary
 
-#### Funzionalità:
-- ✅ Lettura stati sensori
-- ✅ Statistiche aggregate
-- ✅ Cronologia completa
-- ✅ Ricerca entità
-- ✅ Riepilogo con trend
-- ✅ Sintassi tempi relativi
+#### Functionality:
+- Read sensor states
+- Aggregated statistics
+- Complete history
+- Entity search
+- Summary with trend
+- Relative time syntax
 
-### 📦 Deliverables
-- `homeassistant-mcp-1.0.0.mcpb` - Bundle pronto
-- Manifest MCPB validato
-- Documentazione completa
+### Deliverables
+- `homeassistant-mcp-1.0.0.mcpb` - Ready bundle
+- Validated MCPB manifest
+- Complete documentation
 
-### 📚 Documentazione
-- README_FINALE.md
-- INSTALLAZIONE_MCPB.md
-- ISTRUZIONI_COMPLETE.md
-- GUIDA_RAPIDA.md
+### Documentation
+- README.md
+- INSTALLATION.md
+- DOCUMENTATION.md
+- QUICK_START.md
 
-### 📊 Statistiche
+### Statistics
 - **Tools**: 6
-- **Codice**: 600 righe
-- **Dimensione**: 8.9 MB
-- **Status**: ✅ Production Ready
+- **Code**: 600 lines
+- **Size**: 8.9 MB
+- **Status**: Production Ready
 
 ---
 
-## Roadmap Futura
+## Future Roadmap
 
 ### v3.1 - WebSocket Real-time
-- [ ] Connessione WebSocket permanente
-- [ ] Aggiornamenti push real-time
+- [ ] Permanent WebSocket connection
+- [ ] Real-time push updates
 - [ ] Event stream
 - [ ] Live updates dashboard
 
-### v3.2 - Dashboard HTML
-- [ ] Dashboard embedded in artifact
-- [ ] Grafici interattivi
-- [ ] Controlli UI
+### v3.2 - HTML Dashboard
+- [ ] Embedded dashboard in artifact
+- [ ] Interactive charts
+- [ ] UI controls
 - [ ] Responsive design
 
 ### v3.3 - Voice & NLP
-- [ ] Comandi vocali
+- [ ] Voice commands
 - [ ] Natural Language Processing
-- [ ] Query conversazionali
+- [ ] Conversational queries
 - [ ] Text-to-Speech responses
 
 ### v4.0 - Full AI
@@ -157,20 +157,20 @@
 
 ---
 
-## Note di Versione
+## Version Notes
 
 ### Versioning
-Usiamo Semantic Versioning (MAJOR.MINOR.PATCH):
-- MAJOR: Cambiamenti breaking
-- MINOR: Nuove features compatibili
+We use Semantic Versioning (MAJOR.MINOR.PATCH):
+- MAJOR: Breaking changes
+- MINOR: New compatible features
 - PATCH: Bug fixes
 
-### Status Versioni
-- ✅ **Production Ready**: Testato e stabile
-- 🚧 **Beta**: Funzionante ma richiede completamento
-- 📋 **Planned**: Documentato ma non implementato
+### Version Status
+- **Production Ready**: Tested and stable
+- **Beta**: Working but needs completion
+- **Planned**: Documented but not implemented
 
-### Compatibilità
+### Compatibility
 - Home Assistant: 2024.x
 - Claude Desktop: Latest
 - Node.js: 18+
@@ -183,9 +183,9 @@ Usiamo Semantic Versioning (MAJOR.MINOR.PATCH):
 - Claude - AI Assistant & Co-Developer
 
 ## License
-MIT License - Vedi LICENSE per dettagli
+MIT License - See LICENSE for details
 
 ---
 
-📅 Ultimo aggiornamento: 19 Novembre 2024
-🎯 Versione corrente: 3.0.0 ULTIMATE
+Last updated: November 19, 2024
+Current version: 3.0.0 ULTIMATE

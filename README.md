@@ -1,198 +1,198 @@
 # Home Assistant MCP Server for Claude Desktop
 
-Server MCP (Model Context Protocol) per integrare Home Assistant con Claude Desktop. Monitora sensori, statistiche e cronologia della tua smart home direttamente da Claude.
+MCP (Model Context Protocol) server to integrate Home Assistant with Claude Desktop. Monitor sensors, statistics, and history of your smart home directly from Claude.
 
-## Caratteristiche
+## Features
 
-- **6+ Tools di lettura** - Stato sensori, liste entità, ricerca, statistiche, cronologia
-- **Installazione drag & drop** - Trascina il file `.mcpb` in Claude Desktop
-- **Statistiche avanzate** - Trend, aggregazioni, analisi storiche
-- **Versioni multiple** - Base (pronta), Pro (36+ tools), Ultimate (190+ tools pianificati)
+- **6+ Reading Tools** - Entity states, entity lists, search, statistics, history
+- **Drag & drop installation** - Drag the `.mcpb` file into Claude Desktop
+- **Advanced statistics** - Trends, aggregations, historical analysis
+- **Multiple versions** - Base (ready), Pro (36+ tools), Ultimate (190+ planned tools)
 
-## Requisiti
+## Requirements
 
-- Claude Desktop installato
-- Home Assistant attivo e raggiungibile
-- Long-Lived Access Token di Home Assistant
-- Node.js 18+ (solo per installazione manuale)
+- Claude Desktop installed
+- Home Assistant running and accessible
+- Home Assistant Long-Lived Access Token
+- Node.js 18+ (only for manual installation)
 
-## Installazione Rapida
+## Quick Installation
 
-### 1. Ottieni il Token Home Assistant
+### 1. Get Home Assistant Token
 
-1. Apri Home Assistant
-2. Vai su **Profilo** (icona in basso a sinistra)
-3. Scorri a **Long-Lived Access Tokens**
-4. Clicca **Create Token** e chiamalo "Claude MCP"
-5. Copia il token (non lo vedrai più!)
+1. Open Home Assistant
+2. Go to **Profile** (icon at bottom left)
+3. Scroll to **Long-Lived Access Tokens**
+4. Click **Create Token** and name it "Claude MCP"
+5. Copy the token (you won't see it again!)
 
-### 2. Installa il Bundle
+### 2. Install the Bundle
 
-1. Apri Claude Desktop
-2. Trascina `homeassistant-mcp-1.0.0.mcpb` nella finestra
-3. Inserisci l'URL di Home Assistant: `http://homeassistant.local:8123`
-4. Incolla il token
-5. Fatto!
+1. Open Claude Desktop
+2. Drag `homeassistant-mcp-1.0.0.mcpb` into the window
+3. Enter your Home Assistant URL: `http://homeassistant.local:8123`
+4. Paste the token
+5. Done!
 
-### 3. Verifica
+### 3. Verify
 
-Chiedi a Claude:
+Ask Claude:
 ```
-"Mostrami tutti i miei sensori Home Assistant"
+"Show me all my Home Assistant sensors"
 ```
 
-## Versioni Disponibili
+## Available Versions
 
-### Base v1.0 - Pronta all'uso
+### Base v1.0 - Ready to use
 
 **File**: `homeassistant-mcp-1.0.0.mcpb`
 
-- 6 tools di lettura
-- Read-only (sicuro)
+- 6 reading tools
+- Read-only (safe)
 - Drag & drop installation
 - Production ready
 
-**Tools inclusi**:
-| Tool | Descrizione |
+**Included tools**:
+| Tool | Description |
 |------|-------------|
-| `ha_get_state` | Stato corrente entità |
-| `ha_list_entities` | Lista entità con filtro |
-| `ha_search_entities` | Ricerca per pattern |
-| `ha_get_statistics` | Statistiche aggregate |
-| `ha_get_history` | Cronologia completa |
-| `ha_get_sensor_summary` | Riepilogo con trend |
+| `ha_get_state` | Get current entity state |
+| `ha_list_entities` | List entities with filter |
+| `ha_search_entities` | Search by pattern |
+| `ha_get_statistics` | Aggregated statistics |
+| `ha_get_history` | Complete history |
+| `ha_get_sensor_summary` | Summary with trends |
 
-### Pro v2.0 - Controllo completo
+### Pro v2.0 - Full control
 
-**File**: `homeassistant-mcp-pro-v2.0.tar.gz`
+**File**: `homeassistant-mcp-pro-2.0.0.mcpb`
 
-- 36+ tools (lettura + scrittura)
-- Controllo dispositivi
-- Analytics avanzate con ML
-- Grafici e export CSV/PDF
-- Monitoraggio arnie specializzato
-- Richiede compilazione (`npm run build`)
+- 36+ tools (read + write)
+- Device control
+- Advanced analytics with ML
+- Charts and CSV/PDF export
+- Specialized beehive monitoring
+- Requires compilation (`npm run build`)
 
-### Ultimate v3.0 - Suite completa
+### Ultimate v3.0 - Complete suite
 
-**File**: `homeassistant-mcp-ultimate-v3.0.tar.gz`
+**File**: `homeassistant-mcp-ultimate-3.0.0.mcpb`
 
-- 190+ tools pianificati
+- 190+ planned tools
 - Scene management
-- Alert system con ML
+- Alert system with ML
 - Energy optimizer
-- 10 categorie avanzate
-- In sviluppo attivo
+- 10 advanced categories
+- Active development
 
-## Esempi d'Uso
-
-```
-"Qual è la temperatura in camera da letto?"
-"Mostra statistiche peso arnia ultima settimana"
-"Elenca tutti i sensori di temperatura"
-"Cerca entità con 'humidity' nel nome"
-"Dammi la cronologia delle ultime 24 ore per sensor.power"
-```
-
-### Sintassi Temporale
-
-- `24h ago` - ultime 24 ore
-- `7d ago` - ultima settimana
-- `30d ago` - ultimo mese
-
-### Filtri Dominio
+## Usage Examples
 
 ```
-"Elenca tutti gli switch"
-"Mostra le luci accese"
-"Trova i sensori binari"
+"What's the temperature in the bedroom?"
+"Show hive weight statistics for the last week"
+"List all temperature sensors"
+"Search entities with 'humidity' in the name"
+"Give me the last 24 hours history for sensor.power"
 ```
 
-## Installazione Manuale
+### Time Syntax
 
-Se il drag & drop non funziona:
+- `24h ago` - last 24 hours
+- `7d ago` - last week
+- `30d ago` - last month
+
+### Domain Filters
+
+```
+"List all switches"
+"Show lights that are on"
+"Find binary sensors"
+```
+
+## Manual Installation
+
+If drag & drop doesn't work:
 
 ```bash
-# Estrai il bundle
+# Extract the bundle
 unzip homeassistant-mcp-1.0.0.mcpb -d homeassistant-mcp
 cd homeassistant-mcp
 npm install
 ```
 
-Configura `~/Library/Application Support/Claude/claude_desktop_config.json` (macOS):
+Configure `~/Library/Application Support/Claude/claude_desktop_config.json` (macOS):
 
 ```json
 {
   "mcpServers": {
     "homeassistant": {
       "command": "node",
-      "args": ["/percorso/homeassistant-mcp/dist/index.js"],
+      "args": ["/path/to/homeassistant-mcp/dist/index.js"],
       "env": {
         "HA_URL": "http://homeassistant.local:8123",
-        "HA_TOKEN": "il_tuo_token"
+        "HA_TOKEN": "your_token"
       }
     }
   }
 }
 ```
 
-Riavvia Claude Desktop.
+Restart Claude Desktop.
 
-## Documentazione
+## Documentation
 
-- `QUICK_START_1MIN.md` - Guida rapida in 1 minuto
-- `INSTALLAZIONE_MCPB.md` - Guida installazione dettagliata
-- `ISTRUZIONI_COMPLETE.md` - Documentazione completa
-- `CHANGELOG.md` - Storia delle versioni
-- `HomeAssistant-MCP-Docs.zip` - Documentazione completa
+- `QUICK_START.md` - Quick start guide in 1 minute
+- `INSTALLATION.md` - Detailed installation guide
+- `DOCUMENTATION.md` - Complete documentation
+- `CHANGELOG.md` - Version history
+- `HomeAssistant-MCP-Docs.zip` - Full documentation archive
 
 ## Troubleshooting
 
-### Claude non vede il server
+### Claude doesn't see the server
 
-1. Riavvia Claude Desktop completamente
-2. Verifica in Settings > Developer > MCP Servers
-3. Controlla URL e Token
+1. Restart Claude Desktop completely
+2. Check in Settings > Developer > MCP Servers
+3. Verify URL and Token
 
-### Errore di connessione
+### Connection error
 
-Verifica che Home Assistant sia raggiungibile:
+Verify that Home Assistant is reachable:
 
 ```bash
-curl -H "Authorization: Bearer IL_TUO_TOKEN" \
+curl -H "Authorization: Bearer YOUR_TOKEN" \
      http://homeassistant.local:8123/api/states
 ```
 
-### Token non valido
+### Invalid token
 
-1. Vai su Home Assistant > Profilo
-2. Crea un nuovo token
-3. Aggiorna la configurazione
-4. Riavvia Claude Desktop
+1. Go to Home Assistant > Profile
+2. Create a new token
+3. Update the configuration
+4. Restart Claude Desktop
 
-## Sicurezza
+## Security
 
-- **Read-Only** (Base v1.0): Il server può solo leggere dati
-- **Token dedicato**: Usa un token separato per questo MCP
-- **Revocabile**: Puoi revocare il token in qualsiasi momento
-- **Locale**: Nessun dato inviato a server esterni
+- **Read-Only** (Base v1.0): The server can only read data
+- **Dedicated token**: Use a separate token for this MCP
+- **Revocable**: You can revoke the token at any time
+- **Local**: No data sent to external servers
 
-## Struttura Progetto
+## Project Structure
 
 ```
 Claude-Desktop-HA/
-├── homeassistant-mcp-1.0.0.mcpb     # Bundle Base (pronto)
-├── homeassistant-mcp-pro-v2.0.tar.gz    # Sorgenti Pro
-├── homeassistant-mcp-ultimate-v3.0.tar.gz   # Sorgenti Ultimate
-├── HomeAssistant-MCP-Docs.zip       # Documentazione
-├── QUICK_START_1MIN.md              # Quick start
-├── INSTALLAZIONE_MCPB.md            # Guida installazione
-├── ISTRUZIONI_COMPLETE.md           # Docs complete
-├── CHANGELOG.md                     # Versioni
-└── README.md                        # Questo file
+├── homeassistant-mcp-1.0.0.mcpb         # Base bundle (ready)
+├── homeassistant-mcp-pro-2.0.0.mcpb     # Pro bundle
+├── homeassistant-mcp-ultimate-3.0.0.mcpb # Ultimate bundle
+├── HomeAssistant-MCP-Docs.zip           # Documentation
+├── QUICK_START.md                       # Quick start
+├── INSTALLATION.md                      # Installation guide
+├── DOCUMENTATION.md                     # Complete docs
+├── CHANGELOG.md                         # Versions
+└── README.md                            # This file
 ```
 
-## Compatibilità
+## Compatibility
 
 - **Home Assistant**: 2024.x+
 - **Claude Desktop**: Latest
@@ -202,23 +202,23 @@ Claude-Desktop-HA/
 ## Roadmap
 
 - [ ] WebSocket real-time updates
-- [ ] Dashboard HTML embedded
+- [ ] Embedded HTML dashboard
 - [ ] Voice commands
 - [ ] TensorFlow.js ML predictions
 - [ ] MQTT/Zigbee support
 
 ## Contributing
 
-1. Testa la versione Base v1.0
-2. Completa i tools mancanti in Pro v2.0
-3. Implementa nuove categorie in Ultimate v3.0
-4. Migliora la documentazione
-5. Segnala bug e suggerisci features
+1. Test Base v1.0
+2. Complete missing tools in Pro v2.0
+3. Implement new categories in Ultimate v3.0
+4. Improve documentation
+5. Report bugs and suggest features
 
 ## License
 
-MIT License - Vedi LICENSE per dettagli.
+MIT License - See LICENSE for details.
 
 ---
 
-Creato per l'integrazione di Home Assistant con Claude Desktop.
+Created for Home Assistant integration with Claude Desktop.
