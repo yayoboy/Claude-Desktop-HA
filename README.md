@@ -1,13 +1,14 @@
 # Home Assistant MCP Server for Claude Desktop
 
-MCP (Model Context Protocol) server to integrate Home Assistant with Claude Desktop. Monitor sensors, statistics, and history of your smart home directly from Claude.
+MCP (Model Context Protocol) server to integrate Home Assistant with Claude Desktop. Monitor sensors, statistics, and **control your smart home** directly from Claude.
 
 ## Features
 
-- **6+ Reading Tools** - Entity states, entity lists, search, statistics, history
+- **36 Tools** - Read data, control devices, manage automations
 - **Drag & drop installation** - Drag the `.mcpb` file into Claude Desktop
-- **Advanced statistics** - Trends, aggregations, historical analysis
-- **Multiple versions** - Base (ready), Pro (36+ tools), Ultimate (190+ planned tools)
+- **Full device control** - Lights, climate, covers, locks, media players
+- **Advanced analytics** - Trends, anomaly detection, energy costs
+- **Automation management** - Trigger, enable/disable automations and scenes
 
 ## Requirements
 
@@ -29,7 +30,7 @@ MCP (Model Context Protocol) server to integrate Home Assistant with Claude Desk
 ### 2. Install the Bundle
 
 1. Open Claude Desktop
-2. Drag `homeassistant-mcp-1.0.0.mcpb` into the window
+2. Drag `homeassistant-mcp-2.0.0.mcpb` into the window
 3. Enter your Home Assistant URL: `http://homeassistant.local:8123`
 4. Paste the token
 5. Done!
@@ -39,59 +40,133 @@ MCP (Model Context Protocol) server to integrate Home Assistant with Claude Desk
 Ask Claude:
 ```
 "Show me all my Home Assistant sensors"
+"Turn on the living room lights"
 ```
 
 ## Available Versions
 
-### Base v1.0 - Ready to use
+### v2.0.0 - Full Control (Current)
+
+**File**: `homeassistant-mcp-2.0.0.mcpb`
+
+- **36 tools** (read + write)
+- Full device control
+- Automation management
+- Advanced analytics
+- Production ready
+
+### v1.0.0 - Base (Read Only)
 
 **File**: `homeassistant-mcp-1.0.0.mcpb`
 
 - 6 reading tools
 - Read-only (safe)
-- Drag & drop installation
-- Production ready
+- For monitoring only
 
-**Included tools**:
+## Tool Categories
+
+### Read & Monitor (6 tools)
+
 | Tool | Description |
 |------|-------------|
-| `ha_get_state` | Get current entity state |
-| `ha_list_entities` | List entities with filter |
-| `ha_search_entities` | Search by pattern |
-| `ha_get_statistics` | Aggregated statistics |
-| `ha_get_history` | Complete history |
-| `ha_get_sensor_summary` | Summary with trends |
+| `ha_get_state` | Get current entity state and attributes |
+| `ha_list_entities` | List entities, filter by domain |
+| `ha_search_entities` | Search by pattern (regex) |
+| `ha_get_statistics` | Historical statistics (mean, min, max) |
+| `ha_get_history` | Complete state history |
+| `ha_get_sensor_summary` | Summary with trends analysis |
 
-### Pro v2.0 - Full control
+### Device Control (8 tools)
 
-**File**: `homeassistant-mcp-pro-2.0.0.mcpb`
+| Tool | Description |
+|------|-------------|
+| `ha_call_service` | Call any Home Assistant service |
+| `ha_turn_on` | Turn on devices |
+| `ha_turn_off` | Turn off devices |
+| `ha_toggle` | Toggle device state |
+| `ha_set_light` | Control lights (brightness, color, temp) |
+| `ha_set_climate` | Control thermostats/HVAC |
+| `ha_set_cover` | Control blinds/covers |
+| `ha_lock_unlock` | Control door locks |
 
-- 36+ tools (read + write)
-- Device control
-- Advanced analytics with ML
-- Charts and CSV/PDF export
-- Specialized beehive monitoring
-- Requires compilation (`npm run build`)
+### Automations & Scenes (6 tools)
 
-### Ultimate v3.0 - Complete suite
+| Tool | Description |
+|------|-------------|
+| `ha_list_automations` | List all automations with status |
+| `ha_trigger_automation` | Manually trigger automation |
+| `ha_toggle_automation` | Enable/disable automation |
+| `ha_list_scenes` | List available scenes |
+| `ha_activate_scene` | Activate a scene |
+| `ha_run_script` | Run scripts with variables |
 
-**File**: `homeassistant-mcp-ultimate-3.0.0.mcpb`
+### System Information (5 tools)
 
-- 190+ planned tools
-- Scene management
-- Alert system with ML
-- Energy optimizer
-- 10 advanced categories
-- Active development
+| Tool | Description |
+|------|-------------|
+| `ha_get_system_info` | System info and version |
+| `ha_list_areas` | List areas/rooms |
+| `ha_list_devices` | List registered devices |
+| `ha_get_logbook` | Logbook entries |
+| `ha_check_connectivity` | Test connection |
+
+### Analytics (5 tools)
+
+| Tool | Description |
+|------|-------------|
+| `ha_compare_entities` | Compare multiple entities |
+| `ha_get_energy_summary` | Energy consumption summary |
+| `ha_detect_anomalies` | Detect anomalies in data |
+| `ha_get_daily_report` | Daily metrics report |
+| `ha_calculate_costs` | Calculate energy costs |
+
+### Notifications (2 tools)
+
+| Tool | Description |
+|------|-------------|
+| `ha_send_notification` | Send notifications |
+| `ha_list_notification_services` | List notification services |
+
+### Media Player (4 tools)
+
+| Tool | Description |
+|------|-------------|
+| `ha_media_control` | Play/pause/stop/next/previous |
+| `ha_set_volume` | Set volume |
+| `ha_media_status` | Get player status |
+| `ha_play_media` | Play specific media |
 
 ## Usage Examples
 
+### Reading Data
 ```
 "What's the temperature in the bedroom?"
-"Show hive weight statistics for the last week"
-"List all temperature sensors"
-"Search entities with 'humidity' in the name"
-"Give me the last 24 hours history for sensor.power"
+"List all sensors"
+"Show statistics for sensor.power last 7 days"
+```
+
+### Controlling Devices
+```
+"Turn on the living room light"
+"Set bedroom light to 50% brightness, warm white"
+"Set thermostat to 22 degrees"
+"Open the bedroom blinds to 50%"
+```
+
+### Automations
+```
+"List all automations"
+"Trigger the welcome home automation"
+"Disable the motion lights automation"
+"Activate the movie night scene"
+```
+
+### Analytics
+```
+"Compare bedroom and living room temperatures"
+"Detect anomalies in power consumption"
+"Calculate energy costs at 0.25 EUR/kWh for this month"
+"Generate daily report"
 ```
 
 ### Time Syntax
@@ -99,14 +174,7 @@ Ask Claude:
 - `24h ago` - last 24 hours
 - `7d ago` - last week
 - `30d ago` - last month
-
-### Domain Filters
-
-```
-"List all switches"
-"Show lights that are on"
-"Find binary sensors"
-```
+- `1m ago` - last month
 
 ## Manual Installation
 
@@ -114,7 +182,7 @@ If drag & drop doesn't work:
 
 ```bash
 # Extract the bundle
-unzip homeassistant-mcp-1.0.0.mcpb -d homeassistant-mcp
+unzip homeassistant-mcp-2.0.0.mcpb -d homeassistant-mcp
 cd homeassistant-mcp
 npm install
 ```
@@ -138,13 +206,31 @@ Configure `~/Library/Application Support/Claude/claude_desktop_config.json` (mac
 
 Restart Claude Desktop.
 
-## Documentation
+## Development
 
-- `QUICK_START.md` - Quick start guide in 1 minute
-- `INSTALLATION.md` - Detailed installation guide
-- `DOCUMENTATION.md` - Complete documentation
-- `CHANGELOG.md` - Version history
-- `HomeAssistant-MCP-Docs.zip` - Full documentation archive
+### Build from source
+
+```bash
+git clone https://github.com/your-username/Claude-Desktop-HA.git
+cd Claude-Desktop-HA
+npm install
+npm run build
+```
+
+### Project Structure
+
+```
+Claude-Desktop-HA/
+├── src/
+│   ├── index.ts              # Main MCP server (36 tools)
+│   ├── ha-client.ts          # Home Assistant API client
+│   └── manifest.json         # MCP bundle manifest
+├── dist/                     # Compiled JavaScript
+├── homeassistant-mcp-2.0.0.mcpb  # Production bundle
+├── package.json
+├── tsconfig.json
+└── README.md
+```
 
 ## Troubleshooting
 
@@ -172,25 +258,10 @@ curl -H "Authorization: Bearer YOUR_TOKEN" \
 
 ## Security
 
-- **Read-Only** (Base v1.0): The server can only read data
+- **v2.0 has write access**: Can control devices, use with caution
 - **Dedicated token**: Use a separate token for this MCP
 - **Revocable**: You can revoke the token at any time
 - **Local**: No data sent to external servers
-
-## Project Structure
-
-```
-Claude-Desktop-HA/
-├── homeassistant-mcp-1.0.0.mcpb         # Base bundle (ready)
-├── homeassistant-mcp-pro-2.0.0.mcpb     # Pro bundle
-├── homeassistant-mcp-ultimate-3.0.0.mcpb # Ultimate bundle
-├── HomeAssistant-MCP-Docs.zip           # Documentation
-├── QUICK_START.md                       # Quick start
-├── INSTALLATION.md                      # Installation guide
-├── DOCUMENTATION.md                     # Complete docs
-├── CHANGELOG.md                         # Versions
-└── README.md                            # This file
-```
 
 ## Compatibility
 
@@ -198,22 +269,6 @@ Claude-Desktop-HA/
 - **Claude Desktop**: Latest
 - **Node.js**: 18+
 - **MCP SDK**: 1.0.4+
-
-## Roadmap
-
-- [ ] WebSocket real-time updates
-- [ ] Embedded HTML dashboard
-- [ ] Voice commands
-- [ ] TensorFlow.js ML predictions
-- [ ] MQTT/Zigbee support
-
-## Contributing
-
-1. Test Base v1.0
-2. Complete missing tools in Pro v2.0
-3. Implement new categories in Ultimate v3.0
-4. Improve documentation
-5. Report bugs and suggest features
 
 ## License
 

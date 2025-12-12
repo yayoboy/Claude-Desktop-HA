@@ -1,0 +1,201 @@
+{
+  "manifest_version": "0.2",
+  "name": "homeassistant-mcp",
+  "display_name": "Home Assistant Full Control",
+  "version": "2.0.0",
+  "description": "Complete Home Assistant control: read data, control devices, manage automations, and more",
+  "long_description": "This extension provides comprehensive access to Home Assistant with 36 powerful tools. Control lights, climate, covers, locks, and media players. Manage automations and scenes. Get statistics, analyze energy consumption, detect anomalies, and send notifications. Full smart home control from Claude Desktop.",
+  "author": {
+    "name": "Fra",
+    "email": "support@example.com"
+  },
+  "homepage": "https://github.com/your-username/homeassistant-mcp",
+  "server": {
+    "type": "node",
+    "entry_point": "dist/index.js",
+    "mcp_config": {
+      "command": "node",
+      "args": [
+        "${__dirname}/dist/index.js"
+      ],
+      "env": {
+        "HA_URL": "${user_config.ha_url}",
+        "HA_TOKEN": "${user_config.ha_token}"
+      }
+    }
+  },
+  "user_config": {
+    "ha_url": {
+      "type": "string",
+      "title": "Home Assistant URL",
+      "description": "URL of your Home Assistant instance (e.g., http://homeassistant.local:8123)",
+      "required": true,
+      "default": "http://homeassistant.local:8123"
+    },
+    "ha_token": {
+      "type": "string",
+      "title": "Long-Lived Access Token",
+      "description": "Home Assistant Long-Lived Access Token (create from your Profile). This is sensitive data.",
+      "required": true
+    }
+  },
+  "tools": [
+    {
+      "name": "ha_get_state",
+      "description": "Get the current state and attributes of a specific Home Assistant entity"
+    },
+    {
+      "name": "ha_list_entities",
+      "description": "List all entities or filter by domain (sensor, switch, light, etc.)"
+    },
+    {
+      "name": "ha_search_entities",
+      "description": "Search entities by name pattern or entity_id using regex"
+    },
+    {
+      "name": "ha_get_statistics",
+      "description": "Get historical statistics (mean, min, max, sum) for sensor entities"
+    },
+    {
+      "name": "ha_get_history",
+      "description": "Get raw state history for entities (all state changes)"
+    },
+    {
+      "name": "ha_get_sensor_summary",
+      "description": "Get comprehensive summary with current state, statistics, and trends"
+    },
+    {
+      "name": "ha_call_service",
+      "description": "Call any Home Assistant service for advanced control"
+    },
+    {
+      "name": "ha_turn_on",
+      "description": "Turn on a device (light, switch, fan, etc.)"
+    },
+    {
+      "name": "ha_turn_off",
+      "description": "Turn off a device (light, switch, fan, etc.)"
+    },
+    {
+      "name": "ha_toggle",
+      "description": "Toggle a device state (on/off)"
+    },
+    {
+      "name": "ha_set_light",
+      "description": "Control light with brightness, color, temperature, effects"
+    },
+    {
+      "name": "ha_set_climate",
+      "description": "Control thermostat/HVAC: temperature, mode, preset, fan"
+    },
+    {
+      "name": "ha_set_cover",
+      "description": "Control covers/blinds: open, close, stop, set position"
+    },
+    {
+      "name": "ha_lock_unlock",
+      "description": "Control door locks"
+    },
+    {
+      "name": "ha_list_automations",
+      "description": "List all automations with status and last triggered time"
+    },
+    {
+      "name": "ha_trigger_automation",
+      "description": "Manually trigger an automation"
+    },
+    {
+      "name": "ha_toggle_automation",
+      "description": "Enable or disable an automation"
+    },
+    {
+      "name": "ha_list_scenes",
+      "description": "List all available scenes"
+    },
+    {
+      "name": "ha_activate_scene",
+      "description": "Activate a scene"
+    },
+    {
+      "name": "ha_run_script",
+      "description": "Run a Home Assistant script with optional variables"
+    },
+    {
+      "name": "ha_get_system_info",
+      "description": "Get Home Assistant system information"
+    },
+    {
+      "name": "ha_list_areas",
+      "description": "List all areas/rooms configured"
+    },
+    {
+      "name": "ha_list_devices",
+      "description": "List all registered devices"
+    },
+    {
+      "name": "ha_get_logbook",
+      "description": "Get logbook entries showing what happened"
+    },
+    {
+      "name": "ha_check_connectivity",
+      "description": "Check Home Assistant API connectivity"
+    },
+    {
+      "name": "ha_compare_entities",
+      "description": "Compare statistics between multiple entities"
+    },
+    {
+      "name": "ha_get_energy_summary",
+      "description": "Get energy consumption summary"
+    },
+    {
+      "name": "ha_detect_anomalies",
+      "description": "Detect anomalies in sensor data"
+    },
+    {
+      "name": "ha_get_daily_report",
+      "description": "Generate a daily report with key metrics"
+    },
+    {
+      "name": "ha_calculate_costs",
+      "description": "Calculate estimated energy costs"
+    },
+    {
+      "name": "ha_send_notification",
+      "description": "Send a notification via Home Assistant"
+    },
+    {
+      "name": "ha_list_notification_services",
+      "description": "List all available notification services"
+    },
+    {
+      "name": "ha_media_control",
+      "description": "Control media player: play, pause, stop, next, previous"
+    },
+    {
+      "name": "ha_set_volume",
+      "description": "Set media player volume"
+    },
+    {
+      "name": "ha_media_status",
+      "description": "Get detailed status of a media player"
+    },
+    {
+      "name": "ha_play_media",
+      "description": "Play specific media on a media player"
+    }
+  ],
+  "license": "MIT",
+  "keywords": [
+    "home-assistant",
+    "mcp",
+    "smart-home",
+    "iot",
+    "automation",
+    "lights",
+    "climate",
+    "media-player",
+    "energy",
+    "notifications"
+  ]
+}
