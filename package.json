@@ -1,6 +1,6 @@
 {
   "name": "homeassistant-mcp",
-  "version": "2.0.0",
+  "version": "3.0.0",
   "description": "Home Assistant MCP Server for Claude Desktop - Full Control Edition",
   "type": "module",
   "main": "dist/index.js",
