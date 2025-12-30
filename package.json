@@ -1,0 +1,33 @@
+{
+  "name": "homeassistant-mcp",
+  "version": "3.0.0",
+  "description": "Home Assistant MCP Server for Claude Desktop - Full Control Edition",
+  "type": "module",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "dev": "tsc --watch"
+  },
+  "keywords": [
+    "home-assistant",
+    "mcp",
+    "claude",
+    "smart-home",
+    "iot",
+    "automation"
+  ],
+  "author": "Fra",
+  "license": "MIT",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.0.4",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "typescript": "^5.7.2"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
